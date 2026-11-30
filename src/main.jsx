@@ -8,6 +8,7 @@ import Register from './pages/Register.jsx'
 import AdminPanel from './pages/AdminPanel.jsx'
 import UserDashboard from './pages/UserDashboard.jsx'
 import DownloadSuccessToast from './components/DownloadSuccessToast.jsx'
+import Testfile from './pages/testfile.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/admin/login" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/testfile" element={<Testfile />} />
         <Route path="/admin/*" element={<AdminPanel />} />
         <Route path="/superadmin/*" element={<AdminPanel superAdmin />} />
         <Route path="/user/*" element={<UserDashboard />} />
