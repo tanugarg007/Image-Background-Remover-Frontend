@@ -556,7 +556,8 @@ function ImageCropper() {
         editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     } catch (cause) {
-      await releaseGuestDownload();
+      // Applying a crop does not reserve a download, so a failure here must
+      // not release a reservation that belongs to an actual download.
       setError(
         cause instanceof Error
           ? cause.message
@@ -599,6 +600,7 @@ function ImageCropper() {
       triggerFileDownload(downloadUrl, fileName, { revokeUrl: true });
       await trackDownload("Image cropper", fileName, blob.size);
     } catch (cause) {
+      await releaseGuestDownload();
       setError(
         cause instanceof Error
           ? cause.message

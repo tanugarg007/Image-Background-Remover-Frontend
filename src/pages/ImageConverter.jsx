@@ -197,7 +197,8 @@ function ImageConverter() {
       setConverted(URL.createObjectURL(previewBlob));
       setConversionId(id);
     } catch (err) {
-      await releaseGuestDownload();
+      // Converting does not reserve a download, so a failure here must not
+      // release a reservation that belongs to an actual download.
       setError(
         err instanceof Error
           ? err.message
@@ -245,6 +246,7 @@ function ImageConverter() {
       triggerFileDownload(url, fileName, { revokeUrl: true });
       await trackDownload("Image converter", fileName, blob.size);
     } catch (err) {
+      await releaseGuestDownload();
       setError(
         err instanceof Error ? err.message : "Download failed."
       );

@@ -580,6 +580,7 @@ function ImageAnalyzer() {
       triggerFileDownload(downloadUrl, fileName, { revokeUrl: revokeDownloadUrl });
       await trackDownload("Image analyzer", fileName, selected.file.size);
     } catch (cause) {
+      await releaseGuestDownload();
       setError(
         cause instanceof Error ? cause.message : "Image download failed."
       );

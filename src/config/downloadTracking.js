@@ -213,11 +213,15 @@ export async function requireLoginForDownload(imageCount = 1, options = {}) {
       return true;
     }
     if (result.allowed && result.authenticated && !result.reservationId) {
-      publishQuota({
+      // Signed-in downloads are unlimited and are not charged to the guest
+      // counter, so there is no reservation to track or release here.
+      publishQuota(normalizeQuota({
         ...currentQuota,
-        error: "The backend is outdated. Restart the backend or deploy its latest version to apply the 3-download limit.",
-      });
-      return false;
+        ...result,
+        remaining: Number(result.remaining) || 0,
+        error: "",
+      }));
+      return true;
     }
     const available = Number(result.remaining ?? currentQuota?.remaining) || 0;
     const authenticated = options.authenticated === true || result.authenticated === true;

@@ -38,7 +38,7 @@ function GuestDownloadStatus() {
   const isAuthenticated = quota?.authenticated === true;
   const guestStatus = remaining === 0
     ? "0 free downloads left"
-    : `${used} of ${GUEST_DOWNLOAD_LIMIT} free downloads used`;
+    : `${remaining} free download${remaining === 1 ? "" : "s"} left`;
 
   return (
     <div className="guest-download-status" aria-label={isAuthenticated ? "Signed-in download status" : "Free download limit"}>
@@ -47,7 +47,7 @@ function GuestDownloadStatus() {
         <strong>{isAuthenticated ? "Signed in" : quota ? guestStatus : notice ? "Download limit unavailable" : "Checking downloads…"}</strong>
         {isAuthenticated
           ? <small>Signed-in downloads enabled</small>
-          : quota && remaining > 0 && <small>{remaining} free download{remaining === 1 ? "" : "s"} left</small>}
+          : quota && <small>{used} of {GUEST_DOWNLOAD_LIMIT} free downloads used</small>}
       </span>
       {notice && <small className="guest-download-status-error" role="status">{notice}</small>}
     </div>
