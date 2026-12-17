@@ -157,11 +157,9 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
           aria-label="Open Meeting Summarizer"
         >
           <span className="ms-icon">
-            <FileText size={15} />
+            <FileText size={14} />
           </span>
           <span className="ms-label">Meeting Summarizer</span>
-          <span className="ms-beam" aria-hidden="true" />
-          <span className="ms-sparkle" aria-hidden="true" />
         </a>
       </div>
     </header>
