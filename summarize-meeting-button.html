@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summarize Meeting Button</title>
+  <style>
+    :root {
+      --navy: #0b1a3a;
+      --navy-2: #11224d;
+      --text: #ffffff;
+      --violet: #7c3aed;
+      --cyan: #22d3ee;
+      --glow: rgba(124, 58, 237, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 600px at 50% 30%, #1a2347 0%, #070d1f 70%);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+    }
+
+    .demo-wrap {
+      display: grid;
+      gap: 16px;
+      place-items: center;
+      text-align: center;
+    }
+
+    .demo-hint {
+      font-size: 13px;
+      opacity: 0.7;
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .sum-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 46px;
+      padding: 0 22px 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(var(--navy), var(--navy)) padding-box,
+        linear-gradient(90deg, var(--violet), var(--cyan), var(--violet)) border-box;
+      background-size: 100% 100%, 200% 100%;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transform: translateY(0);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition:
+        transform 350ms ease-out,
+        box-shadow 350ms ease-out,
+        width 350ms ease-out,
+        height 350ms ease-out,
+        padding 350ms ease-out,
+        background-position 350ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sum-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .sum-btn:hover,
+    .sum-btn:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px var(--glow), 0 4px 10px rgba(0, 0, 0, 0.3);
+      background-position: 0 0, 100% 0;
+      animation: borderFlow 3s linear infinite;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0 0, 0% 0; }
+      100% { background-position: 0 0, 200% 0; }
+    }
+
+    /* mouse-follow glow */
+    .sum-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 92, 246, 0.28), transparent 70%);
+      opacity: 0;
+      transition: opacity 350ms ease-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sum-btn:hover .sum-glow,
+    .sum-btn:focus-visible .sum-glow {
+      opacity: 1;
+    }
+
+    /* content */
+    .sum-content {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 250ms ease-out;
+    }
+
+    /* icon: messy lines -> neat bullets */
+    .sum-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 22px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .icon-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 4px;
+    }
+
+    .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #a78bfa;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 350ms ease-out, transform 350ms ease-out;
+      flex: 0 0 auto;
+    }
+
+    .bar {
+      height: 3px;
+      border-radius: 2px;
+      background: #ffffff;
+      transition: width 350ms ease-out, transform 350ms ease-out, opacity 350ms ease-out;
+    }
+
+    .row-1 .bar { width: 18px; transform: translateX(0); }
+    .row-2 .bar { width: 12px; transform: translateX(4px); }
+    .row-3 .bar { width: 22px; transform: translateX(-2px); }
+
+    .sum-btn:hover .dot,
+    .sum-btn:focus-visible .dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sum-btn:hover .bar,
+    .sum-btn:focus-visible .bar {
+      width: 10px;
+      transform: translateX(0);
+    }
+
+    /* text swap */
+    .sum-text {
+      position: relative;
+      display: inline-block;
+      height: 1.2em;
+      overflow: hidden;
+      min-width: 150px;
+      text-align: left;
+    }
+
+    .sum-text-default,
+    .sum-text-hover {
+      display: block;
+      transition: transform 350ms ease-out, opacity 350ms ease-out;
+      white-space: nowrap;
+    }
+
+    .sum-text-hover {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    .sum-btn:hover .sum-text-default,
+    .sum-btn:focus-visible .sum-text-default {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    .sum-btn:hover .sum-text-hover,
+    .sum-btn:focus-visible .sum-text-hover {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* loading + success */
+    .sum-spinner {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #a78bfa;
+      display: none;
+      animation: spin 0.75s linear infinite;
+      z-index: 3;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sum-success {
+      position: relative;
+      z-index: 3;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .sum-check {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .sum-btn.is-loading {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .sum-btn.is-loading .sum-content { opacity: 0; }
+    .sum-btn.is-loading .sum-spinner { display: block; }
+
+    .sum-btn.is-success {
+      width: auto;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+    }
+
+    .sum-btn.is-success .sum-content { display: none; }
+    .sum-btn.is-success .sum-spinner { display: none; }
+    .sum-btn.is-success .sum-success { display: flex; }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .sum-btn,
+      .sum-btn * {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .sum-glow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <button class="sum-btn" id="sumBtn" type="button" aria-label="Summarize meeting">
+      <span class="sum-glow" aria-hidden="true"></span>
+      <span class="sum-content">
+        <span class="sum-icon" aria-hidden="true">
+          <span class="icon-row row-1"><span class="dot"></span><span class="bar"></span></span>
+          <span class="icon-row row-2"><span class="dot"></span><span class="bar"></span></span>
+          <span class="icon-row row-3"><span class="dot"></span><span class="bar"></span></span>
+        </span>
+        <span class="sum-text">
+          <span class="sum-text-default">Summarize Meeting</span>
+          <span class="sum-text-hover">Get Key Points</span>
+        </span>
+      </span>
+      <span class="sum-spinner" aria-hidden="true"></span>
+      <span class="sum-success" aria-live="polite">
+        <span class="sum-check" aria-hidden="true">✓</span>
+        <span>Summary Ready</span>
+      </span>
+    </button>
+    <p class="demo-hint">
+      Hover to see the transcript tidy up. Click to run the summary. Works with keyboard focus and respects reduced motion.
+    </p>
+  </div>
+
+  <script>
+    const btn = document.getElementById('sumBtn');
+
+    // mouse-follow glow
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    // click -> loading -> success -> reset
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-loading') || btn.classList.contains('is-success')) return;
+      btn.classList.add('is-loading');
+      setTimeout(() => {
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-success');
+        setTimeout(() => {
+          btn.classList.remove('is-success');
+        }, 2600);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
