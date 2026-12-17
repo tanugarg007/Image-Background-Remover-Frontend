@@ -157,10 +157,14 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
           aria-label="Open Meeting Summarizer"
         >
           <span className="nav-meeting-summarizer-icon">
-            <FileText size={15} />
+            <FileText size={16} />
             <span className="nav-meeting-summarizer-pulse" aria-hidden="true" />
           </span>
+          <span className="ms-spark" aria-hidden="true" />
+          <span className="ms-spark" aria-hidden="true" />
+          <span className="ms-spark" aria-hidden="true" />
           <span className="nav-meeting-summarizer-text">Meeting Summarizer</span>
+          <span className="nav-meeting-summarizer-badge" aria-hidden="true">NEW</span>
           <span className="nav-meeting-summarizer-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
