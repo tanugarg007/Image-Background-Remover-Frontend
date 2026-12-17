@@ -1,10 +1,11 @@
 
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import Navbar, { toolCatalog } from "./pages/Navbar.jsx";
 import { API_USERS } from "./config/api.js";
 import GuestDownloadStatus from "./components/GuestDownloadStatus.jsx";
 import FeedbackPage from "./pages/FeedbackPage.jsx";
+import { FileText, Sparkles } from "lucide-react";
 
 function App() {
   const [showAllTools, setShowAllTools] = useState(false);
@@ -77,6 +78,50 @@ function App() {
             <Component />
           </section>
       ))}
+
+      {/* Floating Meeting Summarizer quick link near the top */}
+      {!isAdminRoute && (
+        <a
+          href="https://frontend-rrdu.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="meeting-summarizer-float"
+          aria-label="Open Meeting Summarizer"
+        >
+          <span className="meeting-summarizer-float-icon">
+            <FileText size={20} />
+          </span>
+          <span className="meeting-summarizer-float-text">Meeting Summarizer</span>
+        </a>
+      )}
+
+      {!isAdminRoute && (
+        <footer className="site-footer">
+          <div className="site-footer-brand">
+            <Sparkles size={16} aria-hidden="true" />
+            <span>AI BG Remover</span>
+          </div>
+          <p className="site-footer-copy">
+            Clean, transparent images in seconds. No complicated editing required.
+          </p>
+          <div className="site-footer-links">
+            <a
+              href="https://frontend-rrdu.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-meeting-link"
+            >
+              <FileText size={16} aria-hidden="true" />
+              <span>Meeting Summarizer</span>
+            </a>
+            <span className="site-footer-sep" aria-hidden="true">·</span>
+            <Link to="/feedback" className="site-footer-link">Feedback</Link>
+          </div>
+          <span className="site-footer-copy site-footer-copyright">
+            © 2026 AI BG Remover. All rights reserved.
+          </span>
+        </footer>
+      )}
     </>
   );
 }
