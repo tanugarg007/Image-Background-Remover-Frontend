@@ -158,6 +158,7 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
         >
           <span className="ms-icon">
             <FileText size={14} />
+            <span className="ms-sparkle" aria-hidden="true" />
           </span>
           <span className="ms-label">Meeting Summarizer</span>
         </a>
