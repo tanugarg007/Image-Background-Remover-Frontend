@@ -125,20 +125,23 @@ function App() {
                 href="https://frontend-rrdu.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nav-meeting-summarizer"
+                className="ms-ticket"
                 aria-label="Open Meeting Summarizer"
               >
-                <span className="ms-sparkle-icon" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 1.5l1.35 4.15L13.5 7l-4.15 1.35L8 12.5l-1.35-4.15L2.5 7l4.15-1.35L8 1.5Z" fill="currentColor" />
-                    <path d="M13 10l.6 1.8L15.4 12.4l-1.8.6L13 14.8l-.6-1.8-1.8-.6 1.8-.6L13 10Z" fill="currentColor" opacity="0.85" />
-                  </svg>
+                <span className="ms-stub" aria-hidden="true">
+                  <span className="ms-wave">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
                 </span>
-                <span className="ms-text-group">
+                <span className="ms-perf" aria-hidden="true" />
+                <span className="ms-body">
                   <span className="ms-title">Meeting Summarizer</span>
-                  <span className="ms-tag">AI POWERED</span>
+                  <span className="ms-arrow" aria-hidden="true">→</span>
                 </span>
-                <span className="ms-arrow" aria-hidden="true">→</span>
+                <span className="ms-badge">AI POWERED</span>
               </a>
             </div>
           </div>

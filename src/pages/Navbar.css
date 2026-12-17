@@ -90,195 +90,172 @@ html { scroll-behavior: smooth; }
   gap: 10px;
 }
 
-/* Premium Meeting Summarizer button */
-.nav-meeting-summarizer {
+/* Ticket-style Meeting Summarizer button */
+.ms-ticket {
   position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 16px 9px 12px;
-  border: 1.5px solid rgba(167, 139, 250, 0.5);
-  border-radius: 999px;
-  background: linear-gradient(135deg, #4f3fd6 0%, #6d5ce8 38%, #8b5cf6 72%, #a855f7 100%);
+  align-items: stretch;
+  height: 44px;
+  min-width: 210px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: #ffffff;
   font-family: 'Manrope', sans-serif;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.1px;
   text-decoration: none;
   white-space: nowrap;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow:
-    0 6px 20px rgba(85, 69, 216, 0.38),
-    0 2px 6px rgba(15, 23, 42, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-  transition: transform 320ms cubic-bezier(.22, .9, .32, 1.1),
-              box-shadow 320ms ease,
-              border-color 320ms ease,
-              background 320ms ease,
-              filter 320ms ease;
-  cursor: pointer;
+  overflow: visible;
+  transform: skewX(-8deg);
+  transition: transform 240ms ease, filter 240ms ease;
+  filter: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.22));
+  -webkit-mask-image:
+    radial-gradient(circle 7px at 26% 0%, transparent 98%, black 100%),
+    radial-gradient(circle 7px at 26% 100%, transparent 98%, black 100%),
+    linear-gradient(black, black);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
-/* ambient glow halo */
-.nav-meeting-summarizer::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse at 25% 50%, rgba(139, 92, 246, 0.55) 0%, transparent 62%),
-    radial-gradient(ellipse at 80% 60%, rgba(236, 72, 153, 0.4) 0%, transparent 62%);
-  filter: blur(14px);
-  z-index: -1;
-  opacity: 0.55;
-  transition: opacity 320ms ease, transform 320ms ease;
-  pointer-events: none;
-  animation: ms-halo-breathe 4.8s ease-in-out infinite;
+.ms-ticket:focus-visible {
+  outline: 3px solid #BEF264;
+  outline-offset: 5px;
+  transform: skewX(-8deg) translateY(-2px);
 }
 
-@keyframes ms-halo-breathe {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.05); }
+.ms-ticket:hover {
+  transform: skewX(-8deg) translateY(-3px);
+  filter: drop-shadow(0 10px 24px rgba(15, 23, 42, 0.32));
 }
 
-/* shine sweep layer */
-.nav-meeting-summarizer::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
-  transform: skewX(-22deg);
-  pointer-events: none;
-  z-index: 1;
-  transition: left 0ms;
-}
-
-.nav-meeting-summarizer:hover {
-  transform: translateY(-3px) scale(1.03);
-  border-color: rgba(196, 181, 253, 0.9);
-  background: linear-gradient(135deg, #5a4ae0 0%, #7a6af0 38%, #9d6ef8 72%, #b97cff 100%);
-  box-shadow:
-    0 0 0 3px rgba(139, 92, 246, 0.22),
-    0 10px 30px rgba(85, 69, 216, 0.48),
-    0 4px 10px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38);
-}
-
-.nav-meeting-summarizer:hover::before {
-  opacity: 0.9;
-  animation-duration: 3.2s;
-}
-
-.nav-meeting-summarizer:hover::after {
-  animation: ms-shine-sweep 0.85s ease forwards;
-}
-
-@keyframes ms-shine-sweep {
-  0% { left: -120%; }
-  100% { left: 150%; }
-}
-
-/* sparkle icon */
-.ms-sparkle-icon {
-  position: relative;
-  z-index: 2;
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  color: #fde68a;
-  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.6));
-  animation: ms-sparkle-twinkle 2.4s ease-in-out infinite;
-  flex: 0 0 auto;
-}
-
-.ms-sparkle-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-@keyframes ms-sparkle-twinkle {
-  0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.85; }
-  50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
-}
-
-/* text group */
-.ms-text-group {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
+/* lime stub */
+.ms-stub {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  line-height: 1;
+  justify-content: center;
+  width: 46px;
+  background: #BEF264;
+  border-radius: 8px 0 0 8px;
+  transition: transform 240ms ease;
+  transform: translateX(0);
+}
+
+.ms-ticket:hover .ms-stub {
+  transform: translateX(-5px);
+}
+
+/* animated sound wave */
+.ms-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  transform: skewX(8deg);
+}
+
+.ms-wave span {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: #0F172A;
+  animation: ms-wave 0.9s ease-in-out infinite;
+}
+
+.ms-wave span:nth-child(1) { height: 9px; animation-delay: 0s; }
+.ms-wave span:nth-child(2) { height: 16px; animation-delay: 0.12s; }
+.ms-wave span:nth-child(3) { height: 11px; animation-delay: 0.24s; }
+.ms-wave span:nth-child(4) { height: 7px; animation-delay: 0.36s; }
+
+@keyframes ms-wave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.35); }
+}
+
+.ms-ticket:hover .ms-wave span {
+  animation-duration: 0.4s;
+}
+
+/* dashed perforation */
+.ms-perf {
+  position: absolute;
+  left: 46px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.6) 0 3px,
+    transparent 3px 6px
+  );
+  transform: skewX(8deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* navy body */
+.ms-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px 0 12px;
+  background: #0F172A;
+  border-radius: 0 8px 8px 0;
+  transform: skewX(8deg);
 }
 
 .ms-title {
   font-weight: 800;
-  letter-spacing: -0.2px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  letter-spacing: -0.1px;
+  white-space: nowrap;
 }
 
-/* integrated tag */
-.ms-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+.ms-arrow {
+  display: inline-block;
+  transition: transform 240ms ease;
+  transform: skewX(8deg);
+}
+
+.ms-ticket:hover .ms-arrow {
+  transform: translateX(4px) skewX(8deg);
+}
+
+/* tilted sticker badge */
+.ms-badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 3px 8px;
+  background: #ffffff;
+  color: #0F172A;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.9px;
   text-transform: uppercase;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: background 320ms ease, transform 320ms ease;
-}
-
-.nav-meeting-summarizer:hover .ms-tag {
-  background: rgba(255, 255, 255, 0.26);
-  transform: translateY(-0.5px);
-}
-
-/* arrow */
-.ms-arrow {
-  position: relative;
-  z-index: 2;
-  display: inline-block;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1;
-  transition: transform 320ms cubic-bezier(.22, .9, .32, 1.2);
-}
-
-.nav-meeting-summarizer:hover .ms-arrow {
-  transform: translateX(4px);
-}
-
-.nav-meeting-summarizer:hover .ms-text-group {
-  transform: translateX(1px);
+  border-radius: 4px;
+  transform: skewX(8deg) rotate(-7deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  z-index: 3;
+  pointer-events: none;
 }
 
 /* responsive */
 @media (max-width: 700px) {
-  .ms-tag { display: none; }
-  .ms-title { font-size: 12px; }
-  .nav-meeting-summarizer {
-    padding: 8px 12px 8px 10px;
-    gap: 8px;
+  .ms-ticket {
+    min-width: 180px;
+    height: 40px;
     font-size: 12px;
   }
-  .ms-sparkle-icon { width: 20px; height: 20px; }
-  .ms-arrow { font-size: 14px; }
+  .ms-stub { width: 40px; }
+  .ms-perf { left: 40px; }
+  .ms-body { padding: 0 12px 0 10px; gap: 8px; }
+  .ms-badge { font-size: 8px; padding: 2px 6px; top: -8px; right: 8px; }
 }
+
 .nav-button {
   min-height: 40px;
   display: inline-flex;
