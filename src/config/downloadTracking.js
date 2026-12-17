@@ -3,7 +3,7 @@ import { API_USERS } from "./api.js";
 export const GUEST_DOWNLOAD_LIMIT = 3;
 // Rotate once so browser IDs created while the earlier quota logic was
 // incorrect don't carry an exhausted (or inflated) balance into this limit.
-const DEVICE_ID_KEY = "citc-guest-device-id-v4";
+const DEVICE_ID_KEY = "citc-guest-device-id-v5";
 let currentQuota = null;
 let quotaInitializationPromise = null;
 const pendingReservationIds = [];
@@ -203,6 +203,9 @@ export async function requireLoginForDownload(imageCount = 1, options = {}) {
       });
     }
     if (result.allowed && result.reservationId) {
+      // A new reservation changed the backend balance; drop the cached quota
+      // promise so the next read fetches the updated value.
+      quotaInitializationPromise = null;
       pendingReservationIds.push({ reservationId: result.reservationId, count });
       publishQuota({
         ...currentQuota,
@@ -213,6 +216,7 @@ export async function requireLoginForDownload(imageCount = 1, options = {}) {
       return true;
     }
     if (result.allowed && result.authenticated && !result.reservationId) {
+      quotaInitializationPromise = null;
       // Signed-in downloads are unlimited and are not charged to the guest
       // counter, so there is no reservation to track or release here.
       publishQuota(normalizeQuota({
