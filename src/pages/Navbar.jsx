@@ -158,8 +158,10 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
         >
           <span className="nav-meeting-summarizer-icon">
             <FileText size={15} />
+            <span className="nav-meeting-summarizer-pulse" aria-hidden="true" />
           </span>
           <span className="nav-meeting-summarizer-text">Meeting Summarizer</span>
+          <span className="nav-meeting-summarizer-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </header>
