@@ -4,7 +4,7 @@ import Navbar, { toolCatalog } from "./pages/Navbar.jsx";
 import { API_USERS } from "./config/api.js";
 import GuestDownloadStatus from "./components/GuestDownloadStatus.jsx";
 import FeedbackPage from "./pages/FeedbackPage.jsx";
-import { FileText, Sparkles, ShieldCheck, Zap, Heart, ArrowUpRight } from "lucide-react";
+import { FileText, Sparkles, ShieldCheck, Zap, Heart } from "lucide-react";
 
 function App() {
   const [showAllTools, setShowAllTools] = useState(false);
@@ -125,13 +125,13 @@ function App() {
                 href="https://frontend-rrdu.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="site-footer-meeting-link"
+                className="nav-meeting-summarizer"
               >
-                <span className="site-footer-meeting-icon">
-                  <FileText size={16} aria-hidden="true" />
+                <span className="ms-icon">
+                  <FileText size={14} aria-hidden="true" />
+                  <span className="ms-sparkle" aria-hidden="true" />
                 </span>
-                <span>Meeting Summarizer</span>
-                <ArrowUpRight size={14} aria-hidden="true" className="site-footer-arrow" />
+                <span className="ms-label">Meeting Summarizer</span>
               </a>
             </div>
           </div>
