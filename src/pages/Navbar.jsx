@@ -111,6 +111,13 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
           <a key={tool.route} href={tool.route}>{tool.navLabel}</a>
         ))}
         <Link to="/feedback">Feedback</Link>
+        <a
+  href="https://frontend-rrdu.vercel.app"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Meeting Summarizer
+</a>
         {tools.length > 4 && (
           <button
             className="nav-tools-toggle"
