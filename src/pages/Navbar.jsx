@@ -153,23 +153,19 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
           href="https://frontend-rrdu.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="ms-ticket"
+          className="ms-squircle"
           aria-label="Open Meeting Summarizer"
         >
-          <span className="ms-stub" aria-hidden="true">
-            <span className="ms-wave">
-              <span />
-              <span />
-              <span />
-              <span />
+          <span className="ms-squircle-inner">
+            <span className="ms-icon-tile" aria-hidden="true">
+              <span className="ms-flood" aria-hidden="true" />
+              <span className="ms-star">✦</span>
+            </span>
+            <span className="ms-text">
+              <span className="ms-title">Meeting Summarizer</span>
+              <span className="ms-sub">AI powered</span>
             </span>
           </span>
-          <span className="ms-perf" aria-hidden="true" />
-          <span className="ms-body">
-            <span className="ms-title">Meeting Summarizer</span>
-            <span className="ms-arrow" aria-hidden="true">→</span>
-          </span>
-          <span className="ms-badge">AI POWERED</span>
         </a>
       </div>
     </header>
