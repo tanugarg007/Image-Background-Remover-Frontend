@@ -4,7 +4,7 @@ import Navbar, { toolCatalog } from "./pages/Navbar.jsx";
 import { API_USERS } from "./config/api.js";
 import GuestDownloadStatus from "./components/GuestDownloadStatus.jsx";
 import FeedbackPage from "./pages/FeedbackPage.jsx";
-import { FileText, Sparkles, ShieldCheck, Zap, Heart } from "lucide-react";
+import { FileText, Sparkles } from "lucide-react";
 
 function App() {
   const [showAllTools, setShowAllTools] = useState(false);
@@ -77,52 +77,29 @@ function App() {
 
       {!isAdminRoute && (
         <footer className="site-footer">
-          <div className="site-footer-inner">
-            <div className="site-footer-top">
-              <a href="/" className="site-footer-logo" aria-label="AI BG Remover home">
-                <span className="site-footer-logo-mark">
-                  <Sparkles size={18} aria-hidden="true" />
-                </span>
-                <span>AI BG Remover</span>
-              </a>
-              <p className="site-footer-tagline">
-                Clean, transparent images in seconds. Powered by AI.
-              </p>
-              <div className="site-footer-badges">
-                <span className="site-footer-badge"><Zap size={13} aria-hidden="true" /> Fast</span>
-                <span className="site-footer-badge"><ShieldCheck size={13} aria-hidden="true" /> Private</span>
-                <span className="site-footer-badge"><Heart size={13} aria-hidden="true" /> Free</span>
-              </div>
-            </div>
-
-            <div className="site-footer-links">
-              <a href="#background-removal">BG Remover</a>
-              <a href="#background-changer">Backgrounds</a>
-              <a href="#image-compressor">Compressor</a>
-              <a href="#image-converter">Converter</a>
-              <a href="#bulk-processing">Bulk</a>
-              <a href="#image-analyzer">Analyzer</a>
-              <Link to="/feedback">Feedback</Link>
-            </div>
-
-            <div className="site-footer-cta">
-              <span className="site-footer-cta-text">Summarize meetings with AI</span>
-              <a
-                href="https://frontend-rrdu.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-footer-meeting-link"
-              >
-                <FileText size={16} aria-hidden="true" />
-                <span>Meeting Summarizer</span>
-              </a>
-            </div>
+          <div className="site-footer-brand">
+            <Sparkles size={16} aria-hidden="true" />
+            <span>AI BG Remover</span>
           </div>
-
-          <div className="site-footer-bottom">
-            <span>© 2026 AI BG Remover. All rights reserved.</span>
-            <span>Made with <Heart size={12} aria-hidden="true" /> for simpler editing</span>
+          <p className="site-footer-copy">
+            Clean, transparent images in seconds. No complicated editing required.
+          </p>
+          <div className="site-footer-links">
+            <a
+              href="https://frontend-rrdu.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-meeting-link"
+            >
+              <FileText size={16} aria-hidden="true" />
+              <span>Meeting Summarizer</span>
+            </a>
+            <span className="site-footer-sep" aria-hidden="true">·</span>
+            <Link to="/feedback" className="site-footer-link">Feedback</Link>
           </div>
+          <span className="site-footer-copy site-footer-copyright">
+            © 2026 AI BG Remover. All rights reserved.
+          </span>
         </footer>
       )}
     </>
