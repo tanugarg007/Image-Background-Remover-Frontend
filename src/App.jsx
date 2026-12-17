@@ -75,22 +75,6 @@ function App() {
           </section>
       ))}
 
-      {/* Floating Meeting Summarizer quick link near the top */}
-      {!isAdminRoute && (
-        <a
-          href="https://frontend-rrdu.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="meeting-summarizer-float"
-          aria-label="Open Meeting Summarizer"
-        >
-          <span className="meeting-summarizer-float-icon">
-            <FileText size={20} />
-          </span>
-          <span className="meeting-summarizer-float-text">Meeting Summarizer</span>
-        </a>
-      )}
-
       {!isAdminRoute && (
         <footer className="site-footer">
           <div className="site-footer-glow" aria-hidden="true" />

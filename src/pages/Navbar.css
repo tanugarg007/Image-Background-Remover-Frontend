@@ -90,6 +90,50 @@ html { scroll-behavior: smooth; }
   gap: 10px;
 }
 
+.nav-meeting-summarizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid rgba(85, 69, 216, 0.25);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(85, 69, 216, 0.12), rgba(118, 87, 223, 0.08));
+  color: #5545d8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+  box-shadow: 0 4px 12px rgba(85, 69, 216, 0.12);
+}
+
+.nav-meeting-summarizer:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #5545d8, #7657df);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(85, 69, 216, 0.3);
+  border-color: transparent;
+}
+
+.nav-meeting-summarizer-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(85, 69, 216, 0.15);
+  transition: background 180ms ease;
+}
+
+.nav-meeting-summarizer:hover .nav-meeting-summarizer-icon {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 700px) {
+  .nav-meeting-summarizer-text { display: none; }
+  .nav-meeting-summarizer { padding: 8px 10px; }
+}
+
 .nav-button {
   min-height: 40px;
   display: inline-flex;

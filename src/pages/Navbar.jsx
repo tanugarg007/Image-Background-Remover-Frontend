@@ -1,7 +1,7 @@
 import './Navbar.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { ChevronDown, ChevronUp, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, ChevronUp, LogOut, UserRound, FileText } from 'lucide-react'
 import { API_USERS, getSessionStatus } from '../config/api.js'
 import { refreshGuestDownloadQuota } from '../config/downloadTracking.js'
 import Image from './Image.jsx'
@@ -111,13 +111,6 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
           <a key={tool.route} href={tool.route}>{tool.navLabel}</a>
         ))}
         <Link to="/feedback">Feedback</Link>
-        <a
-  href="https://frontend-rrdu.vercel.app"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Meeting Summarizer
-</a>
         {tools.length > 4 && (
           <button
             className="nav-tools-toggle"
@@ -154,11 +147,20 @@ function Navbar({ showAllTools, onToggleTools, tools = toolCatalog }) {
             <Link className="nav-button nav-button-secondary" to="/login">
               Log in
             </Link>
-            <Link className="nav-button nav-button-primary" to="/register">
-              Get started
-            </Link>
           </>
         )}
+        <a
+          href="https://frontend-rrdu.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-meeting-summarizer"
+          aria-label="Open Meeting Summarizer"
+        >
+          <span className="nav-meeting-summarizer-icon">
+            <FileText size={15} />
+          </span>
+          <span className="nav-meeting-summarizer-text">Meeting Summarizer</span>
+        </a>
       </div>
     </header>
   )
